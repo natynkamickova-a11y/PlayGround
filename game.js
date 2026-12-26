@@ -4,6 +4,7 @@
   const state = {
     shape: 'ballgown', color: '#c97078', fabric: 'Rosewater silk', texture: 'plain', print: 'none',
     neckline: 'sweetheart', sleeves: 'none', bow: true, lace: false,
+    skinTone: 'warm', hairStyle: 'waves', customPattern: null,
   };
   const shapeData = {
     ballgown: { hem: 470, left: 105, right: 295, bend: 146, name: 'Ballgown' },
@@ -45,7 +46,20 @@
     const s = shapeData[state.shape];
     const d = `M151 180 Q163 179 174 185 ${necklinePath(state.neckline).replace(/^M174 185 /, '')} Q237 179 249 180 L257 271 Q250 293 237 310 L240 326 Q${s.right} 357 ${s.right} ${s.hem} Q200 ${s.hem + 8} ${s.left} ${s.hem} Q${s.left} 357 160 326 L163 310 Q150 293 143 271 Z`;
     // The bodice and skirt are one fitted, continuous pattern so every fabric drapes over the complete silhouette.
-    const texture = state.print !== 'none' ? state.print : (state.texture === 'lace' ? patternMap.lace : null);
+    let texture = state.print !== 'none' ? state.print : (state.texture === 'lace' ? patternMap.lace : null);
+    if (state.print === 'custom' && state.customPattern) {
+      let customPattern = $('#customDressPattern');
+      if (!customPattern) {
+        customPattern = document.createElementNS('http://www.w3.org/2000/svg', 'pattern');
+        customPattern.setAttribute('id', 'customDressPattern');
+        customPattern.setAttribute('patternUnits', 'userSpaceOnUse');
+        customPattern.setAttribute('width', '220');
+        customPattern.setAttribute('height', '100');
+        $('#doll defs').appendChild(customPattern);
+      }
+      customPattern.innerHTML = `<image href="${state.customPattern}" width="220" height="100" preserveAspectRatio="none"/>`;
+      texture = 'customDressPattern';
+    }
     const skirtStart = 326;
     const waist = `<path d="M161 316 Q200 330 239 316 L241 330 Q200 345 159 330 Z" fill="${shade(state.color, -13)}" opacity=".84"/>`;
     const bow = state.bow ? `<g class="dress-detail"><path d="M195 328 C186 315 177 317 179 325 Q185 333 197 331 M205 328 C214 315 223 317 221 325 Q215 333 203 331" fill="${shade(state.color, 14)}" stroke="#744c4b" stroke-opacity=".24" stroke-width="1"/><circle cx="200" cy="329" r="4" fill="${shade(state.color, -10)}"/><path d="M198 332l-3 12m7-12 3 12" stroke="${shade(state.color, 8)}" stroke-width="2" stroke-linecap="round"/></g>` : '';
@@ -92,11 +106,30 @@
     state.color = button.dataset.color; state.fabric = button.dataset.name; state.texture = button.dataset.texture;
     state.print = ({ floral: 'petals', gingham: 'gingham', stripes: 'stripes' })[state.texture] || 'none'; chirp(670); render();
   }));
-  $$('.pattern-button').forEach(button => button.addEventListener('click', () => { state.print = button.dataset.print; chirp(620); render(); }));
+  $$('.pattern-button').forEach(button => button.addEventListener('click', () => {
+    if (button.id === 'openPatternStudio') {
+      $('#patternStudio').hidden = false;
+      setupPatternCanvas();
+      chirp(620);
+      return;
+    }
+    state.print = button.dataset.print;
+    state.customPattern = null;
+    chirp(620); render();
+  }));
+  $('#customColor').addEventListener('input', event => {
+    state.color = event.target.value;
+    state.fabric = 'Your custom color';
+    state.texture = 'plain';
+    $$('.swatch').forEach(button => button.classList.remove('selected'));
+    render();
+  });
   $('#neckline').addEventListener('change', event => { state.neckline = event.target.value; chirp(530); render(); });
   $('#sleeves').addEventListener('change', event => { state.sleeves = event.target.value; chirp(530); render(); });
   $('#bowToggle').addEventListener('click', () => { state.bow = !state.bow; chirp(620); render(); });
   $('#laceToggle').addEventListener('click', () => { state.lace = !state.lace; chirp(620); render(); });
+  $('#skinTone').addEventListener('change', event => { state.skinTone = event.target.value; chirp(530); renderModel(); render(); });
+  $('#hairStyle').addEventListener('change', event => { state.hairStyle = event.target.value; chirp(530); renderModel(); render(); });
   $('#soundBtn').addEventListener('click', () => {
     soundOn = !soundOn; $('#soundIcon').textContent = soundOn ? '♫' : '♪';
     $('#soundBtn').setAttribute('aria-label', soundOn ? 'Turn studio sounds off' : 'Turn studio sounds on'); chirp(780);
@@ -115,6 +148,49 @@
     Object.assign(state, { shape: 'ballgown', color: '#c97078', fabric: 'Rosewater silk', texture: 'plain', print: 'none', neckline: 'sweetheart', sleeves: 'none', bow: true, lace: false });
     render(); chirp(470); notify('A fresh page in your sketchbook ✿');
   });
+  let patternDrawing = false;
+  function setupPatternCanvas() {
+    const canvas = $('#patternCanvas');
+    if (canvas.dataset.ready) return;
+    canvas.dataset.ready = 'true';
+    const context = canvas.getContext('2d');
+    context.fillStyle = state.color;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+
+    const point = event => {
+      const rect = canvas.getBoundingClientRect();
+      const touch = event.touches ? event.touches[0] : event;
+      return { x: (touch.clientX - rect.left) * canvas.width / rect.width, y: (touch.clientY - rect.top) * canvas.height / rect.height };
+    };
+    const start = event => { event.preventDefault(); patternDrawing = true; const p = point(event); context.beginPath(); context.moveTo(p.x, p.y); };
+    const move = event => {
+      if (!patternDrawing) return;
+      event.preventDefault(); const p = point(event);
+      context.lineTo(p.x, p.y); context.lineWidth = $('#patternSize').value; context.lineCap = 'round'; context.lineJoin = 'round'; context.strokeStyle = $('#patternInk').value; context.stroke();
+    };
+    canvas.addEventListener('pointerdown', start);
+    canvas.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', () => { patternDrawing = false; });
+    $('#clearPattern').addEventListener('click', () => { context.fillStyle = state.color; context.fillRect(0, 0, canvas.width, canvas.height); });
+    $('#applyPattern').addEventListener('click', () => {
+      state.customPattern = canvas.toDataURL('image/png');
+      state.print = 'custom';
+      $('#patternStudio').hidden = true;
+      $$('.pattern-button').forEach(button => button.classList.toggle('active', button.dataset.print === 'custom'));
+      chirp(710); render(); notify('Your own pattern is on the dress ✦');
+    });
+  }
+
+  function renderModel() {
+    const skin = { warm: ['#d7a582', '#f0c8a5', '#c88e6d'], golden: ['#c99566', '#e8b88a', '#ad7855'], olive: ['#ad8060', '#d4ab87', '#98694f'], deep: ['#704839', '#95654f', '#5b3529'] }[state.skinTone];
+    const skinGradient = $('#skin');
+    if (skinGradient) {
+      skinGradient.querySelectorAll('stop').forEach((stop, index) => stop.setAttribute('stop-color', skin[index]));
+    }
+    const hair = $('#doll').querySelectorAll('[data-hair]');
+    hair.forEach(element => element.setAttribute('display', element.dataset.hair === state.hairStyle ? 'inline' : 'none'));
+  }
+
   const modal = $('#modal');
   function closeModal() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
   $('#finishBtn').addEventListener('click', () => { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); chirp(760); $('#dressName').focus(); });

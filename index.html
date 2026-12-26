@@ -27,7 +27,7 @@
         <div class="stage" id="stage">
           <div class="stage-sun"></div><div class="stage-arch"></div>
           <div class="stage-caption"><span>THE MABEL MANNEQUIN</span><span>✳</span></div>
-          <svg id="doll" viewBox="0 0 400 620" role="img" aria-label="A dress displayed on a mannequin">
+          <svg id="doll" viewBox="0 0 400 620" role="img" aria-label="A person wearing the dress design">
             <defs>
               <linearGradient id="skin" x1="0" x2="1"><stop stop-color="#d7a582"/><stop offset=".45" stop-color="#f0c8a5"/><stop offset="1" stop-color="#c88e6d"/></linearGradient>
               <linearGradient id="wood" x1="0" x2="1"><stop stop-color="#8d5d45"/><stop offset=".5" stop-color="#c38a65"/><stop offset="1" stop-color="#79503d"/></linearGradient>
@@ -42,13 +42,17 @@
             <ellipse cx="200" cy="590" rx="82" ry="9" fill="#6f4940" opacity=".12"/>
             <path d="M197 480h6l6 90h-18z" fill="url(#wood)"/><path d="M200 568v15m-47 7h94q8 0 8 6v3h-110v-3q0-6 8-6z" fill="url(#wood)"/>
             <!-- arms -->
-            <path d="M148 182q-14 6-20 24l-19 100q-3 13 3 17 7 3 11-9l29-90 17-17" fill="url(#skin)" stroke="#bc886a" stroke-width="1.5"/>
-            <path d="M252 182q14 6 20 24l19 100q3 13-3 17-7 3-11-9l-29-90-17-17" fill="url(#skin)" stroke="#bc886a" stroke-width="1.5"/>
+            <path d="M148 182q-14 5-20 24l-19 101q-3 16 6 19 8 2 11-12l27-92 12-26z" fill="url(#skin)" stroke="#b57e63" stroke-width="1.2"/>
+            <path d="M252 182q14 5 20 24l19 101q3 16-6 19-8 2-11-12l-27-92-12-26z" fill="url(#skin)" stroke="#b57e63" stroke-width="1.2"/>
+            <path d="M116 304q-7 10-3 20 5 9 12 4l1-21m158-3q7 10 3 20-5 9-12 4l-1-21" fill="url(#skin)" stroke="#b57e63" stroke-width="1"/>
             <!-- neck and head -->
-            <path d="M185 138h30v47q-15 12-30 0z" fill="url(#skin)"/>
+            <path d="M185 137h30v49q-15 14-30 0z" fill="url(#skin)"/>
             <ellipse cx="200" cy="91" rx="37" ry="48" fill="url(#skin)"/>
-            <path d="M163 92q-4-46 37-52 43 5 37 51-7-18-15-26-25 10-58 5z" fill="#543b35"/>
-            <path d="M167 65q3-35 34-35 31 1 37 31-24-17-71 4z" fill="#543b35"/>
+            <ellipse cx="164" cy="96" rx="5" ry="9" fill="#d09a7a"/><ellipse cx="236" cy="96" rx="5" ry="9" fill="#d09a7a"/>
+            <g data-hair="waves"><path d="M163 92q-4-46 37-52 43 5 37 51-7-18-15-26-25 10-58 5z" fill="#543b35"/><path d="M167 65q3-35 34-35 31 1 37 31-24-17-71 4z" fill="#543b35"/><path d="M165 73q-12 30 2 58 8-34 10-52m58-6q12 30-2 58-8-34-10-52" fill="#543b35"/></g>
+            <g data-hair="bun" display="none"><path d="M163 92q-4-46 37-52 43 5 37 51-7-18-15-26-25 10-58 5z" fill="#543b35"/><circle cx="200" cy="35" r="17" fill="#543b35"/><path d="M167 65q3-35 34-35 31 1 37 31-24-17-71 4z" fill="#543b35"/></g>
+            <g data-hair="bob" display="none"><path d="M162 88q-2-51 38-56 42 5 38 56l-9 23-10-25q-28 9-48-1l-9 26z" fill="#543b35"/><path d="M167 65q3-35 34-35 31 1 37 31-24-17-71 4z" fill="#543b35"/></g>
+            <g data-hair="long" display="none"><path d="M162 86q-2-48 38-54 42 5 38 54l10 83q-12-12-20-48-6 15-28 15-22 0-28-15-8 36-20 48z" fill="#543b35"/><path d="M167 65q3-35 34-35 31 1 37 31-24-17-71 4z" fill="#543b35"/></g>
             <path d="M179 96q5-4 10 0m22 0q5-4 10 0" fill="none" stroke="#69483c" stroke-width="2" stroke-linecap="round"/><path d="M193 116q7 5 14 0" fill="none" stroke="#a7655d" stroke-width="2" stroke-linecap="round"/>
             <!-- torso base -->
             <path d="M174 177q-16 0-24 9l-7 91q7 19 17 37l-9 23 49 17 49-17-9-23q10-18 17-37l-7-91q-8-9-24-9l-11 12q-15 8-30 0z" fill="url(#skin)"/>
@@ -77,7 +81,8 @@
         </div>
         <div class="control-section fabric-section">
           <div class="section-title"><span>02</span><h3>Pick a fabric</h3><small>COLOR & PATTERN</small></div>
-          <div class="swatch-row" id="swatches" role="group" aria-label="Choose dress fabric">
+          <div class="color-custom-row">
+            <div class="swatch-row" id="swatches" role="group" aria-label="Choose dress fabric">
             <button class="swatch selected" data-color="#c97078" data-name="Rosewater silk" data-texture="plain" style="--swatch:#c97078" aria-label="Rosewater silk" title="Rosewater silk"><span>✓</span></button>
             <button class="swatch" data-color="#e6c77e" data-name="Buttercream satin" data-texture="plain" style="--swatch:#e6c77e" aria-label="Buttercream satin" title="Buttercream satin"><span>✓</span></button>
             <button class="swatch" data-color="#7b9c88" data-name="Garden sage" data-texture="plain" style="--swatch:#7b9c88" aria-label="Garden sage" title="Garden sage"><span>✓</span></button>
@@ -86,8 +91,15 @@
             <button class="swatch" data-color="#ad7192" data-name="Lilac meadow" data-texture="floral" style="--swatch:#ad7192" aria-label="Lilac meadow" title="Lilac meadow"><span>✓</span></button>
             <button class="swatch" data-color="#d88753" data-name="Persimmon poplin" data-texture="gingham" style="--swatch:#d88753" aria-label="Persimmon poplin" title="Persimmon poplin"><span>✓</span></button>
             <button class="swatch" data-color="#4e6f7b" data-name="Blue stripe linen" data-texture="stripes" style="--swatch:#4e6f7b" aria-label="Blue stripe linen" title="Blue stripe linen"><span>✓</span></button>
+            </div>
+            <label class="custom-color" title="Choose your own dress color"><input id="customColor" type="color" value="#c97078" aria-label="Choose a custom dress color"><span>+</span></label>
           </div>
-          <div class="pattern-picker"><span>PRINT</span><button class="pattern-button active" data-print="none">Solid</button><button class="pattern-button" data-print="print">Polka</button><button class="pattern-button" data-print="stripes">Stripe</button><button class="pattern-button" data-print="gingham">Gingham</button><button class="pattern-button" data-print="petals">Floral</button></div>
+          <div class="pattern-picker"><span>PRINT</span><button class="pattern-button active" data-print="none">Solid</button><button class="pattern-button" data-print="print">Polka</button><button class="pattern-button" data-print="stripes">Stripe</button><button class="pattern-button" data-print="gingham">Gingham</button><button class="pattern-button" data-print="petals">Floral</button><button class="pattern-button draw-button" id="openPatternStudio" data-print="custom">Draw</button></div>
+          <div class="pattern-studio" id="patternStudio" aria-label="Draw your own dress pattern" hidden>
+            <div class="pattern-tools"><label>INK <input id="patternInk" type="color" value="#fff4d8" aria-label="Pattern ink color"></label><label>BRUSH <input id="patternSize" type="range" min="2" max="18" value="7"></label><button id="clearPattern" type="button">Clear</button></div>
+            <canvas id="patternCanvas" width="220" height="100" aria-label="Draw a repeating pattern"></canvas>
+            <button id="applyPattern" type="button">Apply pattern to dress</button>
+          </div>
         </div>
         <div class="control-section details-section">
           <div class="section-title"><span>03</span><h3>The lovely little details</h3><small>MAKE IT YOURS</small></div>
@@ -98,6 +110,10 @@
           <div class="detail-toggles">
             <button class="toggle-choice active" id="bowToggle"><span class="detail-icon">♧</span><span><b>Waist bow</b><small>A little flourish</small></span><i class="switch"></i></button>
             <button class="toggle-choice" id="laceToggle"><span class="detail-icon lace-icon">⌁</span><span><b>Lace hem</b><small>Pretty as can be</small></span><i class="switch"></i></button>
+          </div>
+          <div class="model-controls">
+            <label class="select-control model-control"><span>Skin tone</span><select id="skinTone"><option value="warm">Warm ivory</option><option value="golden">Golden</option><option value="olive">Olive</option><option value="deep">Deep bronze</option></select></label>
+            <label class="select-control model-control"><span>Hair</span><select id="hairStyle"><option value="waves">Soft waves</option><option value="bun">Low bun</option><option value="bob">Short bob</option><option value="long">Long flowing</option></select></label>
           </div>
         </div>
         <div class="finish-row"><button class="finish-button" id="finishBtn">Finish my dress <span>↗</span></button><div class="autosave"><span>✓</span> YOUR DESIGN IS SAVED AUTOMATICALLY</div></div>
