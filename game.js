@@ -100,6 +100,7 @@
   }
 
   if (saved && saved.shape && shapeData[saved.shape]) Object.assign(state, saved);
+  renderModel();
   render();
   $$('.silhouette-card').forEach(button => button.addEventListener('click', () => { state.shape = button.dataset.shape; chirp(570); render(); }));
   $$('.swatch').forEach(button => button.addEventListener('click', () => {
@@ -145,8 +146,8 @@
     state.bow = Math.random() > .3; state.lace = Math.random() > .55; chirp(750); render(); notify('A fresh little daydream, just for you ✦');
   });
   $('#resetBtn').addEventListener('click', () => {
-    Object.assign(state, { shape: 'ballgown', color: '#c97078', fabric: 'Rosewater silk', texture: 'plain', print: 'none', neckline: 'sweetheart', sleeves: 'none', bow: true, lace: false });
-    render(); chirp(470); notify('A fresh page in your sketchbook ✿');
+    Object.assign(state, { shape: 'ballgown', color: '#c97078', fabric: 'Rosewater silk', texture: 'plain', print: 'none', neckline: 'sweetheart', sleeves: 'none', bow: true, lace: false, skinTone: 'warm', hairStyle: 'waves', customPattern: null });
+    renderModel(); render(); chirp(470); notify('A fresh page in your sketchbook ✿');
   });
   let patternDrawing = false;
   function setupPatternCanvas() {
@@ -154,8 +155,20 @@
     if (canvas.dataset.ready) return;
     canvas.dataset.ready = 'true';
     const context = canvas.getContext('2d');
-    context.fillStyle = state.color;
-    context.fillRect(0, 0, canvas.width, canvas.height);
+    const paintPatternGround = () => {
+      context.fillStyle = state.color;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.lineWidth = 1;
+      for (let x = 20; x < canvas.width; x += 20) {
+        context.strokeStyle = x % 80 === 0 ? 'rgba(63, 48, 38, .16)' : 'rgba(63, 48, 38, .09)';
+        context.beginPath(); context.moveTo(x + .5, 0); context.lineTo(x + .5, canvas.height); context.stroke();
+      }
+      for (let y = 20; y < canvas.height; y += 20) {
+        context.strokeStyle = y % 80 === 0 ? 'rgba(63, 48, 38, .16)' : 'rgba(63, 48, 38, .09)';
+        context.beginPath(); context.moveTo(0, y + .5); context.lineTo(canvas.width, y + .5); context.stroke();
+      }
+    };
+    paintPatternGround();
 
     const point = event => {
       const rect = canvas.getBoundingClientRect();
@@ -171,7 +184,7 @@
     canvas.addEventListener('pointerdown', start);
     canvas.addEventListener('pointermove', move);
     window.addEventListener('pointerup', () => { patternDrawing = false; });
-    $('#clearPattern').addEventListener('click', () => { context.fillStyle = state.color; context.fillRect(0, 0, canvas.width, canvas.height); });
+    $('#clearPattern').addEventListener('click', paintPatternGround);
     $('#applyPattern').addEventListener('click', () => {
       state.customPattern = canvas.toDataURL('image/png');
       state.print = 'custom';
@@ -189,6 +202,8 @@
     }
     const hair = $('#doll').querySelectorAll('[data-hair]');
     hair.forEach(element => element.setAttribute('display', element.dataset.hair === state.hairStyle ? 'inline' : 'none'));
+    $('#skinTone').value = state.skinTone;
+    $('#hairStyle').value = state.hairStyle;
   }
 
   const modal = $('#modal');
