@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f3ec">
+  <title>Maison Mabel — The Dress Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Maison Mabel home"><span class="brand-mark">M</span><span>MAISON <b>MABEL</b></span></a>
+    <div class="season-tag"><span class="tiny-star">✳</span> THE LITTLE ATELIER <span class="season-divider">/</span> SPRING '26</div>
+    <button class="icon-button sound-button" id="soundBtn" aria-label="Toggle studio sounds" title="Toggle studio sounds"><span id="soundIcon">♫</span></button>
+  </header>
+  <main class="workspace">
+    <section class="intro-row">
+      <div><div class="eyebrow"><span></span> YOUR VERY OWN FASHION HOUSE</div><h1>Make a dress <i>to remember.</i></h1><p class="intro-copy">A little imagination, a lot of lovely details. Your mannequin is waiting.</p></div>
+      <div class="collection-card"><span class="collection-label">COLLECTION NO.</span><strong>04</strong><span class="collection-name">A day in the garden</span></div>
+    </section>
+    <div class="studio-grid">
+      <section class="stage-panel" aria-label="Dress preview">
+        <div class="stage-topline"><div class="live-label"><span class="live-dot"></span> LIVE PREVIEW</div><div class="look-counter">LOOK <b id="lookNumber">01</b> <span>/</span> 01</div></div>
+        <div class="stage" id="stage">
+          <div class="stage-sun"></div><div class="stage-arch"></div>
+          <div class="stage-caption"><span>THE MABEL MANNEQUIN</span><span>✳</span></div>
+          <svg id="doll" viewBox="0 0 400 620" role="img" aria-label="A dress displayed on a mannequin">
+            <defs>
+              <linearGradient id="skin" x1="0" x2="1"><stop stop-color="#d7a582"/><stop offset=".45" stop-color="#f0c8a5"/><stop offset="1" stop-color="#c88e6d"/></linearGradient>
+              <linearGradient id="wood" x1="0" x2="1"><stop stop-color="#8d5d45"/><stop offset=".5" stop-color="#c38a65"/><stop offset="1" stop-color="#79503d"/></linearGradient>
+              <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".25"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#42251f" stop-opacity=".16"/></linearGradient>
+              <pattern id="print" patternUnits="userSpaceOnUse" width="26" height="26"><circle cx="6" cy="7" r="2.1" fill="#fff" opacity=".72"/><circle cx="19" cy="19" r="2.1" fill="#fff" opacity=".72"/></pattern>
+              <pattern id="stripes" patternUnits="userSpaceOnUse" width="16" height="16"><path d="M0 0V16" stroke="#fff" stroke-width="6" opacity=".48"/></pattern>
+              <pattern id="gingham" patternUnits="userSpaceOnUse" width="18" height="18"><path d="M0 0H9V9H0zM9 9h9v9H9z" fill="#fff" opacity=".42"/><path d="M9 0v18M0 9h18" stroke="#fff" stroke-width="2" opacity=".45"/></pattern>
+              <pattern id="petals" patternUnits="userSpaceOnUse" width="32" height="30"><g fill="#f5d885" opacity=".92"><ellipse cx="10" cy="8" rx="3" ry="6"/><ellipse cx="10" cy="8" rx="3" ry="6" transform="rotate(72 10 8)"/><ellipse cx="10" cy="8" rx="3" ry="6" transform="rotate(144 10 8)"/><ellipse cx="10" cy="8" rx="3" ry="6" transform="rotate(216 10 8)"/><ellipse cx="10" cy="8" rx="3" ry="6" transform="rotate(288 10 8)"/></g><circle cx="10" cy="8" r="2" fill="#a95754"/><path d="M23 22q4-7 8 0" fill="none" stroke="#eaf0d4" stroke-width="2"/></pattern>
+              <pattern id="lace" patternUnits="userSpaceOnUse" width="12" height="9"><path d="M0 4.5Q3 0 6 4.5T12 4.5M0 9Q3 4.5 6 9t6 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/></pattern>
+            </defs>
+            <!-- mannequin, warm sculpted wood -->
+            <ellipse cx="200" cy="590" rx="82" ry="9" fill="#6f4940" opacity=".12"/>
+            <path d="M197 480h6l6 90h-18z" fill="url(#wood)"/><path d="M200 568v15m-47 7h94q8 0 8 6v3h-110v-3q0-6 8-6z" fill="url(#wood)"/>
+            <!-- arms -->
+            <path d="M148 182q-14 6-20 24l-19 100q-3 13 3 17 7 3 11-9l29-90 17-17" fill="url(#skin)" stroke="#bc886a" stroke-width="1.5"/>
+            <path d="M252 182q14 6 20 24l19 100q3 13-3 17-7 3-11-9l-29-90-17-17" fill="url(#skin)" stroke="#bc886a" stroke-width="1.5"/>
+            <!-- neck and head -->
+            <path d="M185 138h30v47q-15 12-30 0z" fill="url(#skin)"/>
+            <ellipse cx="200" cy="91" rx="37" ry="48" fill="url(#skin)"/>
+            <path d="M163 92q-4-46 37-52 43 5 37 51-7-18-15-26-25 10-58 5z" fill="#543b35"/>
+            <path d="M167 65q3-35 34-35 31 1 37 31-24-17-71 4z" fill="#543b35"/>
+            <path d="M179 96q5-4 10 0m22 0q5-4 10 0" fill="none" stroke="#69483c" stroke-width="2" stroke-linecap="round"/><path d="M193 116q7 5 14 0" fill="none" stroke="#a7655d" stroke-width="2" stroke-linecap="round"/>
+            <!-- torso base -->
+            <path d="M174 177q-16 0-24 9l-7 91q7 19 17 37l-9 23 49 17 49-17-9-23q10-18 17-37l-7-91q-8-9-24-9l-11 12q-15 8-30 0z" fill="url(#skin)"/>
+            <path d="M160 325q40 14 80 0l7 26-11 111-21 32h-30l-21-32-11-111z" fill="url(#skin)"/>
+            <path d="M188 487h24l7 84q-11 8-22 0-11 8-22 0z" fill="url(#skin)"/>
+            <!-- garment layer inserted by the studio -->
+            <g id="garment"></g>
+            <!-- neck seam and subtle highlights -->
+            <path d="M181 181q19 10 38 0" fill="none" stroke="#9e705a" stroke-width="1.5" opacity=".65"/>
+          </svg>
+          <div class="stage-sparkle sparkle-one">✦</div><div class="stage-sparkle sparkle-two">✧</div>
+        </div>
+        <div class="stage-footer"><div class="fabric-note"><span class="fabric-swatch-mini" id="miniSwatch"></span><div><b id="fabricName">Rosewater silk</b><small>FABRIC SELECTED</small></div></div><button class="randomize-button" id="surpriseBtn"><span>✳</span> Surprise me</button></div>
+      </section>
+      <section class="design-panel" aria-label="Dress design controls">
+        <div class="design-heading"><div><div class="eyebrow"><span></span> THE DRESSMAKER'S TABLE</div><h2>Your design</h2></div><button class="reset-link" id="resetBtn">↺ <span>Start over</span></button></div>
+        <div class="steps"><span class="step active"><i>1</i> SILHOUETTE</span><span class="step-line"></span><span class="step"><i>2</i> FABRIC</span><span class="step-line"></span><span class="step"><i>3</i> DETAILS</span></div>
+        <div class="control-section">
+          <div class="section-title"><span>01</span><h3>Choose your silhouette</h3><small>THE SHAPE OF YOUR STORY</small></div>
+          <div class="silhouette-options" id="silhouettes">
+            <button class="silhouette-card selected" data-shape="ballgown"><span class="sil-icon icon-ballgown"><i></i></span><b>Ballgown</b><small>Fairytale full</small></button>
+            <button class="silhouette-card" data-shape="aline"><span class="sil-icon icon-aline"><i></i></span><b>A-line</b><small>Easy elegance</small></button>
+            <button class="silhouette-card" data-shape="column"><span class="sil-icon icon-column"><i></i></span><b>Column</b><small>Sleek & chic</small></button>
+            <button class="silhouette-card" data-shape="mini"><span class="sil-icon icon-mini"><i></i></span><b>Mini</b><small>Party ready</small></button>
+          </div>
+        </div>
+        <div class="control-section fabric-section">
+          <div class="section-title"><span>02</span><h3>Pick a fabric</h3><small>COLOR & PATTERN</small></div>
+          <div class="swatch-row" id="swatches" role="group" aria-label="Choose dress fabric">
+            <button class="swatch selected" data-color="#c97078" data-name="Rosewater silk" data-texture="plain" style="--swatch:#c97078" aria-label="Rosewater silk" title="Rosewater silk"><span>✓</span></button>
+            <button class="swatch" data-color="#e6c77e" data-name="Buttercream satin" data-texture="plain" style="--swatch:#e6c77e" aria-label="Buttercream satin" title="Buttercream satin"><span>✓</span></button>
+            <button class="swatch" data-color="#7b9c88" data-name="Garden sage" data-texture="plain" style="--swatch:#7b9c88" aria-label="Garden sage" title="Garden sage"><span>✓</span></button>
+            <button class="swatch" data-color="#8498bd" data-name="Bluebell taffeta" data-texture="plain" style="--swatch:#8498bd" aria-label="Bluebell taffeta" title="Bluebell taffeta"><span>✓</span></button>
+            <button class="swatch" data-color="#f1e6d5" data-name="Vanilla lace" data-texture="lace" style="--swatch:#f1e6d5" aria-label="Vanilla lace" title="Vanilla lace"><span>✓</span></button>
+            <button class="swatch" data-color="#ad7192" data-name="Lilac meadow" data-texture="floral" style="--swatch:#ad7192" aria-label="Lilac meadow" title="Lilac meadow"><span>✓</span></button>
+            <button class="swatch" data-color="#d88753" data-name="Persimmon poplin" data-texture="gingham" style="--swatch:#d88753" aria-label="Persimmon poplin" title="Persimmon poplin"><span>✓</span></button>
+            <button class="swatch" data-color="#4e6f7b" data-name="Blue stripe linen" data-texture="stripes" style="--swatch:#4e6f7b" aria-label="Blue stripe linen" title="Blue stripe linen"><span>✓</span></button>
+          </div>
+          <div class="pattern-picker"><span>PRINT</span><button class="pattern-button active" data-print="none">Solid</button><button class="pattern-button" data-print="print">Polka</button><button class="pattern-button" data-print="stripes">Stripe</button><button class="pattern-button" data-print="gingham">Gingham</button><button class="pattern-button" data-print="petals">Floral</button></div>
+        </div>
+        <div class="control-section details-section">
+          <div class="section-title"><span>03</span><h3>The lovely little details</h3><small>MAKE IT YOURS</small></div>
+          <div class="detail-controls">
+            <label class="select-control"><span>Neckline</span><select id="neckline"><option value="sweetheart">Sweetheart</option><option value="square">Square neck</option><option value="vneck">V-neck</option><option value="high">High neck</option></select></label>
+            <label class="select-control"><span>Sleeves</span><select id="sleeves"><option value="none">Sleeveless</option><option value="puff">Puff sleeves</option><option value="cap">Cap sleeves</option><option value="long">Long sleeves</option></select></label>
+          </div>
+          <div class="detail-toggles">
+            <button class="toggle-choice active" id="bowToggle"><span class="detail-icon">♧</span><span><b>Waist bow</b><small>A little flourish</small></span><i class="switch"></i></button>
+            <button class="toggle-choice" id="laceToggle"><span class="detail-icon lace-icon">⌁</span><span><b>Lace hem</b><small>Pretty as can be</small></span><i class="switch"></i></button>
+          </div>
+        </div>
+        <div class="finish-row"><button class="finish-button" id="finishBtn">Finish my dress <span>↗</span></button><div class="autosave"><span>✓</span> YOUR DESIGN IS SAVED AUTOMATICALLY</div></div>
+      </section>
+    </div>
+    <footer class="page-footer"><span>MADE WITH A LITTLE MAGIC <b>✳</b></span><span>MAISON MABEL ATELIER · EST. 2026</span></footer>
+  </main>
+  <div class="modal-backdrop" id="modal" aria-hidden="true"><section class="finish-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="modal-flower">✿</div><p class="eyebrow"><span></span> THE ATELIER IS SO PROUD</p><h2 id="modalTitle">A dress made <i>by you.</i></h2><p class="modal-copy">Every lovely detail was your idea. Give your creation a name, then save a keepsake of your design.</p><label class="name-label" for="dressName">NAME YOUR CREATION</label><input id="dressName" maxlength="28" value="The Garden Daydream"/><div class="modal-actions"><button class="share-button" id="saveBtn">Save my look <span>↓</span></button><button class="new-look-button" id="closeModal2">Back to the atelier</button></div><div class="modal-note">A little keepsake, made just for you ✦</div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
