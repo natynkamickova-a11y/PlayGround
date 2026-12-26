@@ -53,11 +53,11 @@
         customPattern = document.createElementNS('http://www.w3.org/2000/svg', 'pattern');
         customPattern.setAttribute('id', 'customDressPattern');
         customPattern.setAttribute('patternUnits', 'userSpaceOnUse');
-        customPattern.setAttribute('width', '220');
-        customPattern.setAttribute('height', '100');
+        customPattern.setAttribute('width', '320');
+        customPattern.setAttribute('height', '180');
         $('#doll defs').appendChild(customPattern);
       }
-      customPattern.innerHTML = `<image href="${state.customPattern}" width="220" height="100" preserveAspectRatio="none"/>`;
+      customPattern.innerHTML = `<image href="${state.customPattern}" width="320" height="180" preserveAspectRatio="none"/>`;
       texture = 'customDressPattern';
     }
     const skirtStart = 326;
@@ -159,8 +159,8 @@
 
     const point = event => {
       const rect = canvas.getBoundingClientRect();
-      const touch = event.touches ? event.touches[0] : event;
-      return { x: (touch.clientX - rect.left) * canvas.width / rect.width, y: (touch.clientY - rect.top) * canvas.height / rect.height };
+      const pointer = event.touches ? event.touches[0] : event;
+      return { x: (pointer.clientX - rect.left) * canvas.width / rect.width, y: (pointer.clientY - rect.top) * canvas.height / rect.height };
     };
     const start = event => { event.preventDefault(); patternDrawing = true; const p = point(event); context.beginPath(); context.moveTo(p.x, p.y); };
     const move = event => {
